@@ -85,7 +85,7 @@ def load_gtm_file(filepath: str) -> str:
     shared_state.set_gtm_data(str(path), raw)
 
     summary = (
-        f"✅ GTM file loaded: {path.name}\n\n"
+        f"GTM file loaded: {path.name}\n\n"  # ← removed ✅
         f"Container : {name}\n"
         f"ID        : {public_id}\n"
         f"Account   : {account_id}\n"

@@ -14,6 +14,13 @@ Run from the PARENT folder:
   adk web
   adk run gtm_analyst
 """
+import sys
+import os
+
+# Fix Windows encoding for all Unicode characters (arrows, emojis, etc.)
+os.environ["PYTHONUTF8"] = "1"
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 from google.adk.agents import Agent
 
@@ -127,7 +134,7 @@ WORKFLOW:
    Then call set_report_author(name, title, email).
 
 2. Call generate_audit_report(output_filename) to produce the .docx file.
-   Use a descriptive filename like "GTM_Audit_{container_id}_{date}.docx"
+   Use a descriptive filename like "GTM_Audit.docx"
    if the user hasn't specified one.
 
 3. After success, tell the user:
