@@ -196,13 +196,13 @@ def _parse_findings(text: str) -> tuple[list, list, list]:
     current = None
     for line in text.splitlines():
         s = line.strip()
-        if "CRITICAL" in s.upper(): current = critical
-        elif "WARNING" in s.upper(): current = warnings
-        elif "SUGGESTION" in s.upper(): current = suggestions
+        if "CRITICAL" in s.upper() and not s.startswith("•"): current = critical
+        elif "WARNING" in s.upper() and not s.startswith("•"): current = warnings
+        elif "SUGGESTION" in s.upper() and not s.startswith("•"): current = suggestions
         elif s.startswith("•") and current is not None:
             body = s.lstrip("•").strip()
             m = re.search(r"'([^']+)'", body)
-            area = (m.group(1).split()[0] if m else body.split()[0])[:20]
+            area = (m.group(1)[:20] if m else " ".join(body.split()[:3])[:20])
             current.append((area, body))
     return critical, warnings, suggestions
 

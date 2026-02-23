@@ -4,10 +4,13 @@
 #   pip install -r requirements.txt
 
 # Google Agent Development Kit (includes google-genai)
-# google-adk>=1.0.0
+google-adk>=1.0.0
 google-adk[database]==0.3.0
 # yfinance==0.2.56
 psutil==5.9.5
 litellm==1.66.3
 google-generativeai==0.8.5
 python-dotenv==1.1.0
+
+# Report generation (pure Python, no Node.js needed)
+python-docx>=1.1.0
